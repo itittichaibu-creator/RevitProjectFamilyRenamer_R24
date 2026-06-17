@@ -99,5 +99,44 @@ namespace RevitProjectFamilyRenamer_R24.UI
 
             MessageBox.Show($"Successfully renamed {successCount} families.", "Complete", MessageBoxButton.OK, MessageBoxImage.Information);
         }
+        private void TxtLiveFilter_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (dataGridFamilies.ItemsSource == null) return;
+            System.ComponentModel.ICollectionView view = System.Windows.Data.CollectionViewSource.GetDefaultView(dataGridFamilies.ItemsSource);
+            if (view == null) return;
+
+            string searchText = txtLiveFilter.Text.Trim();
+
+            if (string.IsNullOrEmpty(searchText))
+            {
+                view.Filter = null;
+            }
+            else
+            {
+                try
+                {
+                    // Allow normal text to match as wildcard (e.g. "door" -> "*door*")
+                    string wildcard = searchText;
+                    if (!wildcard.Contains("*") && !wildcard.Contains("?"))
+                    {
+                        wildcard = "*" + wildcard + "*";
+                    }
+
+                    string regexPattern = "^" + System.Text.RegularExpressions.Regex.Escape(wildcard).Replace("\\*", ".*").Replace("\\?", ".") + "$";
+                    var regex = new System.Text.RegularExpressions.Regex(regexPattern, System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+                    view.Filter = item =>
+                    {
+                        var family = item as FamilyItemModel;
+                        if (family == null) return false;
+                        return regex.IsMatch(family.OriginalName) || regex.IsMatch(family.NewName);
+                    };
+                }
+                catch
+                {
+                    // Ignore regex syntax errors during typing
+                }
+            }
+        }
     }
 }

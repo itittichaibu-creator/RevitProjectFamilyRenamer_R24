@@ -30,7 +30,14 @@
         </GroupBox>
 
         <!-- Middle Section: DataGrid -->
-        <GroupBox Header="2. Preview &amp; Execute" Grid.Row="1" Margin="0,0,0,10" Padding="5">
+        <GroupBox Grid.Row="1" Margin="0,0,0,10" Padding="5">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="2. Preview &amp; Execute" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock Text="  |  Live Search Filter (Wildcard): " VerticalAlignment="Center" Margin="20,0,5,0"/>
+                    <TextBox x:Name="txtLiveFilter" Width="200" VerticalAlignment="Center" TextChanged="TxtLiveFilter_TextChanged" ToolTip="e.g. *door* or ?oor"/>
+                </StackPanel>
+            </GroupBox.Header>
             <DataGrid x:Name="dataGridFamilies" AutoGenerateColumns="False" CanUserAddRows="False">
                 <DataGrid.Columns>
                     <DataGridCheckBoxColumn Header="Rename?" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
