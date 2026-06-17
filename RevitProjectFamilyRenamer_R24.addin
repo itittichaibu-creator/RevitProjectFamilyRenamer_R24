@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Name>Revit Family Renamer</Name>
+    <Assembly>D:\03_Software_and_Tools\FamilyRenamer_RevitAddin\bin\Debug\net8.0-windows\RevitProjectFamilyRenamer_R24.dll</Assembly>
+    <AddInId>12345678-1234-1234-1234-123456789012</AddInId>
+    <FullClassName>RevitProjectFamilyRenamer_R24.Command</FullClassName>
+    <Text>Rename Families</Text>
+    <Description>Rename families loaded in the project</Description>
+    <VendorId>DEV1</VendorId>
+    <VendorDescription>BIM Developer</VendorDescription>
+  </AddIn>
+</RevitAddIns>
