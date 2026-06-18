@@ -10,13 +10,37 @@ namespace RevitProjectFamilyRenamer_R24.UI
     public partial class RenamerWindow : Window
     {
         private Document _doc;
+        private System.Windows.Threading.DispatcherTimer _searchTimer;
         public ObservableCollection<FamilyItemModel> Families { get; set; } = new ObservableCollection<FamilyItemModel>();
+
+
+        public int UpdateTrigger
+        {
+            get { return (int)GetValue(UpdateTriggerProperty); }
+            set { SetValue(UpdateTriggerProperty, value); }
+        }
+
+        public static readonly DependencyProperty UpdateTriggerProperty =
+            DependencyProperty.Register("UpdateTrigger", typeof(int), typeof(RenamerWindow), new PropertyMetadata(0));
 
         public RenamerWindow(Document doc)
         {
             InitializeComponent();
             _doc = doc;
             dataGridFamilies.ItemsSource = Families;
+
+            // Setup Grouping
+            var cvs = System.Windows.Data.CollectionViewSource.GetDefaultView(Families);
+            cvs.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription("CategoryName"));
+
+            // Setup Search Timer (Debounce)
+            _searchTimer = new System.Windows.Threading.DispatcherTimer();
+            _searchTimer.Interval = TimeSpan.FromSeconds(1);
+            _searchTimer.Tick += SearchTimer_Tick;
+
+            // Subscribe to selection change to trigger UI update
+            FamilyItemModel.SelectionChanged += (s, e) => { UpdateTrigger++; };
+
             LoadFamilies();
         }
 
@@ -36,7 +60,8 @@ namespace RevitProjectFamilyRenamer_R24.UI
                 {
                     RevitFamily = fam,
                     OriginalName = fam.Name,
-                    NewName = fam.Name
+                    NewName = fam.Name,
+                    CategoryName = fam.FamilyCategory?.Name ?? "Uncategorized"
                 });
             }
 
@@ -101,6 +126,14 @@ namespace RevitProjectFamilyRenamer_R24.UI
         }
         private void TxtLiveFilter_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
+            _searchTimer?.Stop();
+            _searchTimer?.Start();
+        }
+
+        private void SearchTimer_Tick(object sender, EventArgs e)
+        {
+            _searchTimer?.Stop();
+
             if (dataGridFamilies.ItemsSource == null) return;
             System.ComponentModel.ICollectionView view = System.Windows.Data.CollectionViewSource.GetDefaultView(dataGridFamilies.ItemsSource);
             if (view == null) return;
@@ -110,6 +143,7 @@ namespace RevitProjectFamilyRenamer_R24.UI
             if (string.IsNullOrEmpty(searchText))
             {
                 view.Filter = null;
+                view.Refresh();
             }
             else
             {
@@ -129,14 +163,87 @@ namespace RevitProjectFamilyRenamer_R24.UI
                     {
                         var family = item as FamilyItemModel;
                         if (family == null) return false;
-                        return regex.IsMatch(family.OriginalName) || regex.IsMatch(family.NewName);
+                        
+                        string origName = family.OriginalName ?? "";
+                        string newName = family.NewName ?? "";
+
+                        return regex.IsMatch(origName) || regex.IsMatch(newName);
                     };
+                    view.Refresh();
                 }
                 catch
                 {
                     // Ignore regex syntax errors during typing
                 }
             }
+        }
+
+        private void BtnSelectAll_Click(object sender, RoutedEventArgs e)
+        {
+            foreach (var fam in Families)
+            {
+                fam.IsSelected = true;
+            }
+        }
+
+        private void BtnSelectNone_Click(object sender, RoutedEventArgs e)
+        {
+            foreach (var fam in Families)
+            {
+                fam.IsSelected = false;
+            }
+        }
+
+        private void GroupCheckBox_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is System.Windows.Controls.CheckBox cb && cb.DataContext is System.Windows.Data.CollectionViewGroup group)
+            {
+                bool isChecked = cb.IsChecked == true;
+                foreach (FamilyItemModel item in group.Items)
+                {
+                    item.IsSelected = isChecked;
+                }
+            }
+        }
+    }
+
+    public class GroupCountConverter : System.Windows.Data.IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            if (values.Length > 0 && values[0] is System.Windows.Data.CollectionViewGroup group)
+            {
+                int total = group.ItemCount;
+                int selected = group.Items.Cast<FamilyItemModel>().Count(x => x.IsSelected);
+                return $"{group.Name} ({selected}/{total})";
+            }
+            return "";
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, System.Globalization.CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class GroupIsCheckedConverter : System.Windows.Data.IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            if (values.Length > 0 && values[0] is System.Windows.Data.CollectionViewGroup group)
+            {
+                int total = group.ItemCount;
+                int selected = group.Items.Cast<FamilyItemModel>().Count(x => x.IsSelected);
+                if (selected == total) return true;
+                if (selected == 0) return false;
+                return null;
+            }
+            return false;
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, System.Globalization.CultureInfo culture)
+        {
+            throw new NotImplementedException();
         }
     }
 }

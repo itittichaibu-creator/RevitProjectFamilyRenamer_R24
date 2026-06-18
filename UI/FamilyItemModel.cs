@@ -5,14 +5,25 @@ namespace RevitProjectFamilyRenamer_R24.UI
 {
     public class FamilyItemModel : INotifyPropertyChanged
     {
+        public static event EventHandler SelectionChanged;
+
         private bool _isSelected = true;
         public bool IsSelected
         {
             get { return _isSelected; }
-            set { _isSelected = value; OnPropertyChanged(nameof(IsSelected)); }
+            set 
+            { 
+                if (_isSelected != value) 
+                {
+                    _isSelected = value; 
+                    OnPropertyChanged(nameof(IsSelected)); 
+                    SelectionChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
         }
-
         public string OriginalName { get; set; }
+
+        public string CategoryName { get; set; }
 
         private string _newName;
         public string NewName
