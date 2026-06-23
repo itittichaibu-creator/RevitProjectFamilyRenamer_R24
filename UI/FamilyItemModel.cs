@@ -21,7 +21,17 @@ namespace RevitProjectFamilyRenamer_R24.UI
                 }
             }
         }
-        public string OriginalName { get; set; }
+        private string _originalName;
+        public string OriginalName
+        {
+            get { return _originalName; }
+            set
+            {
+                _originalName = value;
+                OnPropertyChanged(nameof(OriginalName));
+                OnPropertyChanged(nameof(IsNameChanged));
+            }
+        }
 
         public string CategoryName { get; set; }
 
@@ -29,8 +39,15 @@ namespace RevitProjectFamilyRenamer_R24.UI
         public string NewName
         {
             get { return _newName; }
-            set { _newName = value; OnPropertyChanged(nameof(NewName)); }
+            set 
+            { 
+                _newName = value; 
+                OnPropertyChanged(nameof(NewName)); 
+                OnPropertyChanged(nameof(IsNameChanged));
+            }
         }
+
+        public bool IsNameChanged => OriginalName != NewName && OriginalName != null && NewName != null;
 
         private string _status = "Pending";
         public string Status

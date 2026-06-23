@@ -86,7 +86,20 @@
                 <DataGrid.Columns>
                     <DataGridCheckBoxColumn Header="Rename?" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
                     <DataGridTextColumn Header="Current Name" Binding="{Binding OriginalName}" Width="250" IsReadOnly="True"/>
-                    <DataGridTextColumn Header="New Name" Binding="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" Width="250"/>
+                    <DataGridTextColumn Header="New Name" Binding="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" Width="250">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="2,0,2,0"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsNameChanged}" Value="True">
+                                        <Setter Property="Foreground" Value="#FF007ACC"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
                     <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" IsReadOnly="True"/>
                 </DataGrid.Columns>
             </DataGrid>

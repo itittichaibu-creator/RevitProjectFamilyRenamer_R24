@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>🔍 Revit Project Family Renamer R24</title><style>body{font-family:'Prompt','Segoe UI',sans-serif;margin:0;background:#f3f4f6;color:#1f2937;line-height:1.65}.container{max-width:1080px;margin:0 auto;padding:40px 24px 64px}header{margin-bottom:28px;border-bottom:1px solid #d1d5db;padding-bottom:20px}h1{margin:0 0 8px;font-size:2.2rem;color:#be185d}h2{margin-top:30px;color:#be185d}h3,h4{color:#374151}section{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:22px 26px;margin:18px 0}code{background:#f3f4f6;color:#be185d;padding:2px 5px;border-radius:4px}pre{background:#111827;color:#f9fafb;padding:14px;border-radius:6px;overflow-x:auto}ul{padding-left:1.35rem}hr{border:0;border-top:1px solid #e5e7eb;margin:20px 0}</style></head>
+<body><main class="container"><header><h1>🔍 Revit Project Family Renamer R24</h1><p>คู่มือย่อยนี้สร้างจากข้อมูลใน <code>Custom Tools.html</code> เพื่อให้เนื้อหาการติดตั้งตรงกับคู่มือหลัก</p></header><section><h2>ภาพรวม</h2><p>เครื่องมือ <strong>Revit Project Family Renamer R24</strong> จะช่วยจัดการและตั้งชื่อแฟมิลี่ใหม่ (Find and Replace) ในส่วนของ Loaded Families ภายในโปรเจกต์ Revit อย่างมีประสิทธิภาพ ไม่ต้องเสียเวลามานั่งไล่เปลี่ยนชื่อทีละตัวจากใน Project Browser อีกต่อไป</p></section><section><h2>การใช้งาน</h2><h4>🔌 การใช้งานฝั่ง C# Addin</h4>
+<ul>
+<li>เปิดโปรแกรม Revit ที่ติดตั้ง Add-in ไว้แล้ว</li>
+<li>มองหาแท็บเมนู <strong>MTC Tools</strong> หรือ <strong>BIMTools</strong> บนแถบ Ribbon</li>
+<li>คลิกปุ่มคำสั่งของเครื่องมือนี้ (<code>IExternalCommand</code>) หน้าต่าง UI จะแสดงขึ้นมา</li>
+<li>ทำตามขั้นตอนที่ระบุบนหน้าต่าง UI เพื่อจัดการกับโมเดล และกด Execute</li>
+</ul></section><section><h2>การติดตั้ง</h2><h4>🔌 การติดตั้งฝั่ง C# Addin</h4>
+<ul>
+<li>ไปที่โฟลเดอร์ <code>Release</code> และเลือกชุดที่ตรงกับ Revit ที่ใช้งาน (เช่น <code>Release\Revit2024</code>, <code>Release\Revit2025</code>, <code>Release\Revit2026</code>)</li>
+<li>คัดลอกไฟล์ <code>.addin</code> ชั้นนอก พร้อมโฟลเดอร์ชื่อเครื่องมือที่อยู่ข้างกันทั้งโฟลเดอร์ ห้ามหยิบเฉพาะ DLL จาก <code>bin</code>, <code>obj</code> หรือจากในโฟลเดอร์ย่อย</li>
+<li>นำไฟล์ <code>.addin</code> และโฟลเดอร์ชื่อเครื่องมือไปวางคู่กันที่โฟลเดอร์ Addins ของ Revit:</li>
+</ul>
+<p><code>%APPDATA%\Autodesk\Revit\Addins\20XX\</code></p>
+<ul>
+<li>ตรวจสอบในไฟล์ <code>.addin</code> ว่าพาธในแท็ก <code>&lt;Assembly&gt;</code> ชี้ไปที่ <code>ชื่อโฟลเดอร์\ชื่อไฟล์.dll</code> เช่นเดียวกับโครงสร้าง Release package</li>
+<li>เปิดโปรแกรม Revit ระบบจะถามหาสิทธิ์การโหลด ให้กดปุ่ม <strong>Always Load</strong></li>
+</ul></section><section><h2>คู่มือฉบับเต็ม / หมายเหตุผู้ดูแล</h2><p>&lt;h1 align=&quot;center&quot;&gt;🔍 Revit Project Family Renamer R24&lt;/h1&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;strong&gt;Revit Add-in สำหรับเปลี่ยนชื่อไฟล์แฟมิลี่ภายในโปรเจกต์ (Loaded Families) ในโมเดล Revit 2024 โดยตรง&lt;/strong&gt;</p>
+<p>&lt;/p&gt;</p>
+<p>&lt;p align=&quot;center&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/Revit%20API-2024-blue?style=for-the-badge&amp;logo=autodesk&quot; alt=&quot;Revit 2024&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/Language-C%23-239120?style=for-the-badge&amp;logo=c-sharp&quot; alt=&quot;C#&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/UI-WPF-512BD4?style=for-the-badge&quot; alt=&quot;WPF&quot;&gt;</p>
+<p>&lt;img src=&quot;https://img.shields.io/badge/Framework-.NET%208-512BD4?style=for-the-badge&quot; alt=&quot;.NET 8&quot;&gt;</p>
+<p>&lt;/p&gt;</p>
+<hr>
+<h3>💡 ภาพรวม (Overview)</h3>
+<p>เครื่องมือ <strong>Revit Project Family Renamer R24</strong> จะช่วยจัดการและตั้งชื่อแฟมิลี่ใหม่ (Find and Replace) ในส่วนของ Loaded Families ภายในโปรเจกต์ Revit อย่างมีประสิทธิภาพ ไม่ต้องเสียเวลามานั่งไล่เปลี่ยนชื่อทีละตัวจากใน Project Browser อีกต่อไป</p>
+<h3>✨ ฟีเจอร์หลัก (Key Features)</h3>
+<ul>
+<li>🚀 <strong>Find and Replace แบบ Bulk:</strong> เปลี่ยนชื่อแฟมิลี่หลายๆ ตัวพร้อมกันได้ในคลิกเดียวผ่านหน้าต่างโมเดล</li>
+<li>🎯 <strong>Advanced Filtering:</strong> ค้นหาชื่อแฟมิลี่ที่ต้องการแก้ไขได้อย่างรวดเร็ว</li>
+<li>🔄 <strong>Safe Execution:</strong> ควบคุมการทำงานผ่าน Transaction ใน Revit API ให้การแก้ไขชื่อโมเดลเป็นไปอย่างปลอดภัย</li>
+<li>🎨 <strong>UI ทันสมัย:</strong> ดีไซน์หน้าต่าง WPF ช่วยให้ผู้ใช้งานเลือกเช็คกล่องและกรอกข้อมูลการค้นหาได้อย่างง่ายดาย</li>
+</ul>
+<h3>🛠️ การติดตั้ง (Installation)</h3>
+<h4>🔌 การติดตั้งฝั่ง C# Addin</h4>
+<ul>
+<li>ไปที่โฟลเดอร์ <code>Release</code> และเลือกชุดที่ตรงกับ Revit ที่ใช้งาน (เช่น <code>Release\Revit2024</code>, <code>Release\Revit2025</code>, <code>Release\Revit2026</code>)</li>
+<li>คัดลอกไฟล์ <code>.addin</code> ชั้นนอก พร้อมโฟลเดอร์ชื่อเครื่องมือที่อยู่ข้างกันทั้งโฟลเดอร์ ห้ามหยิบเฉพาะ DLL จาก <code>bin</code>, <code>obj</code> หรือจากในโฟลเดอร์ย่อย</li>
+<li>นำไฟล์ <code>.addin</code> และโฟลเดอร์ชื่อเครื่องมือไปวางคู่กันที่โฟลเดอร์ Addins ของ Revit:</li>
+</ul>
+<p><code>%APPDATA%\Autodesk\Revit\Addins\20XX\</code></p>
+<ul>
+<li>ตรวจสอบในไฟล์ <code>.addin</code> ว่าพาธในแท็ก <code>&lt;Assembly&gt;</code> ชี้ไปที่ <code>ชื่อโฟลเดอร์\ชื่อไฟล์.dll</code> เช่นเดียวกับโครงสร้าง Release package</li>
+<li>เปิดโปรแกรม Revit ระบบจะถามหาสิทธิ์การโหลด ให้กดปุ่ม <strong>Always Load</strong></li>
+</ul>
+<h3>🚀 วิธีใช้งาน (How to Use)</h3>
+<ul>
+<li>เปิดโมเดล Revit 2024</li>
+<li>ไปที่แท็บ Ribbon หรือรันคำสั่งจาก External Tools</li>
+<li>หน้าต่าง <strong>Family Renamer</strong> จะเด้งขึ้นมา</li>
+<li>ระบุคำที่ต้องการค้นหา (Find) และคำที่ต้องการเปลี่ยน (Replace) ระบบจะแสดงรายชื่อแฟมิลี่ทั้งหมดที่ตรงกัน</li>
+<li>เลือกแฟมิลี่ที่ต้องการ และกด <strong>Execute</strong> เพื่อทำการเปลี่ยนชื่อในโปรเจกต์</li>
+</ul>
+<h3>🧑💻 ประวัติการพัฒนา (Development Log)</h3>
+<p>โปรเจกต์นี้มีไฟล์บันทึกการอัปเดต (<code>CHANGELOG.md</code>) (ใช้เป็นการภายใน) เพื่อใช้ติดตามฟีเจอร์และอัปเดตต่างๆ</p>
+<hr>
+<p>*พัฒนาด้วย ❤️ เพื่อยกระดับการทำงานสาย BIM*</p></section><section><h2>แผนพัฒนา / หมายเหตุ</h2><p>โปรเจกต์นี้มีไฟล์บันทึกการอัปเดต (<code>CHANGELOG.md</code>) (ใช้เป็นการภายใน) เพื่อใช้ติดตามฟีเจอร์และอัปเดตต่างๆ</p>
+<hr>
+<p>*พัฒนาด้วย ❤️ เพื่อยกระดับการทำงานสาย BIM*</p></section></main></body></html>
